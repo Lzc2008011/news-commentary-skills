@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run offline unit tests
+        run: python -X utf8 -B -m unittest discover -s tests -v
+
+      - name: Diagnose sample draft
+        run: >-
+          python -X utf8 -B
+          skills/news-commentary-writing/scripts/style_check.py
+          --config skills/news-commentary-writing/config.example.json
+          examples/commentary_draft.txt
+
+      - name: Recheck revised draft
+        run: >-
+          python -X utf8 -B
+          skills/news-commentary-writing/scripts/style_check.py
+          --config skills/news-commentary-writing/config.example.json
+          examples/commentary_revised.txt
+
+      - name: Search public exemplar schema
+        run: >-
+          python -X utf8 -B
+          skills/news-commentary-writing/scripts/find_exemplars.py
+          --config skills/news-commentary-writing/config.example.json
+          --index skills/news-commentary-writing/data/examples/corpus_active_v6.example.json
+          --topic 示例
+          --top 1
+
+      - name: Run offline radar smoke test
+        run: >-
+          python -X utf8 -B
+          skills/news-commentary-writing/scripts/radar_check.py
+          --config skills/news-commentary-writing/config.example.json
+          --offline
+          --no-api
+          --check "示例议题 关键词"

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "EX-001",
+    "cid": "00000001",
+    "title": "示例：网评标题示例",
+    "date": "2026-01-01",
+    "pub_time": "2026-01-01 09:00:00",
+    "editor": "示例编辑",
+    "channel": "示例频道",
+    "column": "示例栏目",
+    "is_priority_track": true,
+    "author": "示例作者",
+    "author_unit": "示例单位",
+    "topic": "民生/消费",
+    "topic_tags": [
+      "公共治理",
+      "消费者权益"
+    ],
+    "is_author_published": false,
+    "source_tier": "active",
+    "url": "https://example.com/article/00000001",
+    "file_path": "",
+    "title_len": 12,
+    "char_count": 950,
+    "para_count": 8,
+    "p1_len": 110,
+    "end_len": 80,
+    "p_mean": 118.0,
+    "p_cv": 0.25,
+    "sent_mean": 28.0,
+    "short_bridge_pct": 0.15,
+    "has_law": false,
+    "legal_cnt": 0,
+    "tail_type": "question",
+    "quoted_terms": [],
+    "p1_text": "示例首段文本。",
+    "last_text": "示例尾段文本。",
+    "pass_secret": "示例过稿要点。",
+    "skeleton_pattern": "现象切入-机制拆解-克制对策-常识收尾",
+    "referenced_other_news": false,
+    "other_news_detail": ""
+  }
+]

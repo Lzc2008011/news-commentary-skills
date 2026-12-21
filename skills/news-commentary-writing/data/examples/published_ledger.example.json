@@ -1,0 +1,13 @@
+[
+  {
+    "cid": "00000001",
+    "title": "示例实刊标题",
+    "date": "2026-01-01",
+    "pub_time": "2026-01-01 09:00:00",
+    "channel": "示例频道",
+    "editor": "示例编辑",
+    "url": "https://example.com/article/00000001",
+    "is_author_published": false,
+    "in_structure_corpus": true
+  }
+]

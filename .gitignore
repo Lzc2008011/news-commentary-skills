@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local corpus, private profiles & runtime caches (keep examples only)
+skills/news-commentary-writing/data/*
+!skills/news-commentary-writing/data/examples/
+!skills/news-commentary-writing/data/examples/**
+**/config.local.json
+*.local.json
+
+# Legacy manual snapshots & backups
+archive_*/
+backups/
+*.bak
+
+# OS / Editor
+.DS_Store
+Thumbs.db
